@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>飲食紀錄系統</title>
+</head>
+<body>
+<h1>飲食紀錄</h1>
+
+<form id="foodForm">
+<input type="text" id="name" placeholder="餐點名稱" required>
+<select id="category" required>
+<option value="">選擇分類</option>
+<option value="早餐">早餐</option>
+<option value="午餐">午餐</option>
+<option value="晚餐">晚餐</option>
+<option value="零食">零食</option>
+</select>
+<select id="level">
+<option value="">選擇等級(可選)</option>
+<option value="危險">危險</option>
+<option value="普通">普通</option>
+<option value="輕鬆">輕鬆</option>
+</select>
+<button type="submit">新增紀錄</button>
+</form>
+
+<div id="records"></div>
+
+<script>
+let foodRecords = [];
+
+document.getElementById('foodForm').addEventListener('submit', function(e) {
+e.preventDefault();
+const record = {
+name: document.getElementById('name').value,
+category: document.getElementById('category').value,
+level: document.getElementById('level').value || null,
+createdAt: new Date().toLocaleString()
+};
+foodRecords.push(record);
+displayRecords();
+document.getElementById('foodForm').reset();
+});
+
+function displayRecords() {
+const recordsDiv = document.getElementById('records');
+recordsDiv.innerHTML = '<h2>飲食紀錄清單</h2>' + 
+foodRecords.map(record => 
+`<div>${record.name} - ${record.category} ${record.level ? '(' + record.level + ')' : ''} - ${record.createdAt}</div>`
+).join('');
+}
+</script>
+</body>
+</html>
